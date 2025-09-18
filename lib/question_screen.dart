@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-
+import 'package:advanced/data/questions.dart';
+import 'package:advanced/button.dart';
+import 'package:advanced/models/quiz_question.dart';
 class QuestionScreen extends StatefulWidget {
   const QuestionScreen({super.key});
   @override
@@ -11,21 +13,26 @@ class QuestionScreen extends StatefulWidget {
 class QuestionScreenState extends State<QuestionScreen> {
   @override
   Widget build(context) {
+    final currentQuestion = questions[0];
+
     return SizedBox(
       width: double.infinity,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-        Text(
-          'What\'s your favorite color?',
-          style: TextStyle(color: Colors.white, fontSize: 28),
-          textAlign: TextAlign.center,
-        ),
-        SizedBox(height: 30),
-        ElevatedButton(onPressed: () {}, child: const Text('Answer 1')),
-        SizedBox(height: 30),
-        ElevatedButton(onPressed: () {}, child: const Text('Answer 2')),
-      ]),
+      child: Container(
+        margin: const EdgeInsets.all(40),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+         children: [
+          Text(
+            currentQuestion.text,
+            style: TextStyle(color: Colors.white, fontSize: 28),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 30),
+        ...currentQuestion.getShuffledAnswers().map((answer){
+          return AnswerButton(answerText: answer, onTap: (){});
+        })  
+          ]),
+      ),
     );
   }
 }
